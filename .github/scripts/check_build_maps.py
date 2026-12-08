@@ -147,6 +147,16 @@ class RevisionVerificationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Local-only archive entries"):
             verify_archive(self.archive("players/data/player.dat"), manifest)
 
+    def test_source_development_version_is_stamped(self):
+        metadata = self.root / "resourcepacks/core/pack.mcmeta"
+        metadata.write_text('{"pack": {"description": "Core v0.0.0-dev"}, "zbk": {"version": "0.0.0-dev"}}\n')
+        destination = self.root / "stage/resources.zip"
+        write_resourcepack(self.manifest, self.root, destination, version="1.2.3")
+        with ZipFile(destination) as archive:
+            stamped = json.loads(archive.read("pack.mcmeta"))
+        self.assertEqual(stamped["zbk"]["version"], "1.2.3")
+        self.assertEqual(stamped["pack"]["description"], "Core v1.2.3")
+
     def test_bundled_pack_version_is_stamped(self):
         metadata = self.root / "resourcepacks/core/pack.mcmeta"
         metadata.write_text('{"pack": {"description": "Core v${version}"}, "zbk": {"version": "${version}"}}\n')

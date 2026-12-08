@@ -139,8 +139,8 @@ def copy_licenses(source: Path, destination: Path) -> None:
 
 
 def stamped_metadata(path: Path, version: str) -> str:
-    """Return pack.mcmeta text with the component's ${version} placeholder filled in."""
-    text = path.read_text(encoding="utf-8").replace(VERSION_PLACEHOLDER, version)
+    """Stamp source development versions and legacy placeholders for bundled packs."""
+    text = path.read_text(encoding="utf-8").replace(VERSION_PLACEHOLDER, version).replace(DEV_VERSION, version)
     json.loads(text)
     return text
 

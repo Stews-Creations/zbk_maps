@@ -1,10 +1,10 @@
 {
   "id": "zbk_template",
   "world": "ZBK Template",
-  "minecraft": "26.2",
+  "minecraft": "26.3",
   "repositories": {
-    "datapacks": "5b6ca6bc73916cb0809dbf486bc363b0a0253a1d",
-    "resourcepacks": "a3f87fa9888be6fc84dc318497feaae7fd718a6f"
+    "datapacks": "0fd661bdafe76f5a19e10dbbda293dcebcb48e30",
+    "resourcepacks": "e185d6a4075fbbf020df30cf74b9d3ce1fb079cb"
   },
   "datapacks": ["zombies_build_kit", "zbk_template"],
   "resourcepacks": ["zombies_build_kit"]
