@@ -3,7 +3,7 @@
   "world": "Nacht Der Untoten",
   "minecraft": "26.3",
   "repositories": {
-    "datapacks": "0fd661bdafe76f5a19e10dbbda293dcebcb48e30",
+    "datapacks": "f5fe1f06c0596d4a25d825ba6fea5397ed63944c",
     "resourcepacks": "e185d6a4075fbbf020df30cf74b9d3ce1fb079cb"
   },
   "datapacks": ["zombies_build_kit", "zbk_nacht_der_untoten"],
